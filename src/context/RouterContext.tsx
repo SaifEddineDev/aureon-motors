@@ -24,13 +24,20 @@ interface RouterContextValue {
 }
 
 const RouterContext = createContext<RouterContextValue | null>(null);
+const APP_BASE_PATH = import.meta.env.BASE_URL;
+
+function stripAppBase(pathname: string): string {
+  const basePath = APP_BASE_PATH.endsWith('/') ? APP_BASE_PATH : `${APP_BASE_PATH}/`;
+  if (pathname === basePath.slice(0, -1) || pathname === basePath) return '/';
+  return pathname.startsWith(basePath) ? `/${pathname.slice(basePath.length)}` : pathname;
+}
 
 function getCurrentLocation(): string {
   try {
     if (window.location.hash && window.location.hash.startsWith('#/')) {
       return window.location.hash.slice(1);
     }
-    return window.location.pathname || '/';
+    return stripAppBase(window.location.pathname || '/');
   } catch {
     return '/';
   }
@@ -111,18 +118,20 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, []);
 
   const navigate = (to: string) => {
+    const routePath = to.startsWith('/') ? to : `/${to}`;
     try {
-      if (window.location.pathname !== to) {
-        window.history.pushState({}, '', to);
+      const destination = `${APP_BASE_PATH}${routePath.replace(/^\//, '')}`;
+      if (window.location.pathname !== destination) {
+        window.history.pushState({}, '', destination);
       }
     } catch {
       try {
-        window.location.hash = `#${to}`;
+        window.location.hash = `#${routePath}`;
       } catch {
         // Fallback in-memory
       }
     }
-    setRoute(parsePath(to));
+    setRoute(parsePath(routePath));
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 

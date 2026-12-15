@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Loading Aureon Motors…</title>
+    <script>
+      const base = '/aureon-motors/';
+      const pathname = window.location.pathname;
+      const route = pathname.startsWith(base)
+        ? pathname.slice(base.length).replace(/^\/+|\/+$/g, '')
+        : '';
+      const target = `${base}#/${route}${window.location.search}`;
+      window.location.replace(target);
+    </script>
+  </head>
+  <body></body>
+</html>
