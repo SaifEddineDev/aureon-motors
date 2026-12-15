@@ -1,0 +1,6 @@
+{
+  "name": "Aureon Motors — Luxury Automotive Experience",
+  "description": "A cinematic automotive showroom and dealership experience featuring exclusive performance vehicles, scroll-controlled reveals, interactive specifications, and personalized concierge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
