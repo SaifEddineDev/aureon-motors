@@ -936,6 +936,37 @@ const STORAGE_KEY_VEHICLES = 'aureon_inventory_tn_v1';
 const STORAGE_KEY_TEST_DRIVES = 'aureon_test_drives_tn_v1';
 const STORAGE_KEY_INQUIRIES = 'aureon_inquiries_tn_v1';
 
+const LEGACY_LOCAL_IMAGES: Record<string, string> = {
+  '/src/assets/images/hero_automotive_reveal_1794058140677.jpg': LOCAL_HERO_IMAGE,
+  '/src/assets/images/car_cockpit_luxury_1794058139918.jpg': LOCAL_COCKPIT_IMAGE,
+  '/src/assets/images/car_amg_gt_profile_1794058141342.jpg': LOCAL_PROFILE_IMAGE,
+  '/src/assets/images/car_m4_detail_wheel_1794058140567.jpg': LOCAL_WHEEL_IMAGE
+};
+
+function normalizeImagePath(image: string | undefined): string {
+  if (!image) return LOCAL_HERO_IMAGE;
+  if (LEGACY_LOCAL_IMAGES[image]) return LEGACY_LOCAL_IMAGES[image];
+  if (image.startsWith('/assets/')) return `${import.meta.env.BASE_URL}${image.slice(1)}`;
+  return image;
+}
+
+function normalizeVehicleImages(vehicle: Vehicle): Vehicle {
+  return {
+    ...vehicle,
+    mainImage: normalizeImagePath(vehicle.mainImage),
+    heroRevealImage: vehicle.heroRevealImage ? normalizeImagePath(vehicle.heroRevealImage) : undefined,
+    exteriorPerspectives: (vehicle.exteriorPerspectives || []).map((perspective) => ({
+      ...perspective,
+      image: normalizeImagePath(perspective.image)
+    })),
+    interiorFeatures: (vehicle.interiorFeatures || []).map((feature) => ({
+      ...feature,
+      image: normalizeImagePath(feature.image)
+    })),
+    galleryImages: (vehicle.galleryImages || []).map(normalizeImagePath)
+  };
+}
+
 export function getStoredVehicles(): Vehicle[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_VEHICLES);
@@ -943,7 +974,11 @@ export function getStoredVehicles(): Vehicle[] {
       localStorage.setItem(STORAGE_KEY_VEHICLES, JSON.stringify(INITIAL_VEHICLES));
       return INITIAL_VEHICLES;
     }
-    return JSON.parse(raw);
+    const storedVehicles = JSON.parse(raw) as Vehicle[];
+    if (!Array.isArray(storedVehicles)) return INITIAL_VEHICLES;
+    const normalizedVehicles = storedVehicles.map(normalizeVehicleImages);
+    localStorage.setItem(STORAGE_KEY_VEHICLES, JSON.stringify(normalizedVehicles));
+    return normalizedVehicles;
   } catch (err) {
     console.error('Failed reading vehicles from storage', err);
     return INITIAL_VEHICLES;
