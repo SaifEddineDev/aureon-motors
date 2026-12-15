@@ -1,31 +1,41 @@
 # Aureon Motors
 
-**Une expérience showroom numérique consacrée aux automobiles de prestige.** Aureon Motors réunit un catalogue immersif, des fiches véhicules détaillées et un espace de gestion de démonstration dans une interface responsive.
+### A curated digital showroom for exceptional performance
 
-**Site en ligne :** [saifeddinedev.github.io/aureon-motors](https://saifeddinedev.github.io/aureon-motors/)
+Aureon Motors is a luxury automotive showroom concept for discovering performance vehicles through a cinematic, responsive web experience. Explore the collection, compare vehicle details, browse imagery and specifications, and request a test drive.
 
-**Administration :** [ouvrir `/admin`](https://saifeddinedev.github.io/aureon-motors/admin)
+**Live site:** [saifeddinedev.github.io/aureon-motors](https://saifeddinedev.github.io/aureon-motors/)
 
-## Présentation
+**Inventory demo:** [open `/admin`](https://saifeddinedev.github.io/aureon-motors/admin)
 
-- Parcourir la collection et consulter les fiches des véhicules.
-- Explorer les images, points de vue, caractéristiques et équipements.
-- Envoyer une demande de contact ou de rendez-vous depuis l’interface.
-- Utiliser l’espace d’administration pour gérer le catalogue de démonstration.
-- Profiter d’une interface adaptée aux écrans mobiles et aux ordinateurs.
+## Features
 
-## Technologies
+- Editorial landing page and curated vehicle collection
+- Vehicle detail pages with galleries, specifications, highlights, and related vehicles
+- Interactive image perspectives and vehicle customization controls
+- Test-drive and contact inquiry flows
+- Inventory management demo with vehicle image uploads
+- Responsive layouts for desktop and mobile
+- Ambient soundtrack playback attempt, with browser interaction fallback
+- Automatic GitHub Pages deployment from the `main` branch
 
-- React 19 et TypeScript
+## Technology
+
+- React 19 and TypeScript
 - Vite 8
 - Tailwind CSS 4
-- Motion et Lucide React
-- Bun pour l’installation reproductible des dépendances
-- GitHub Pages et GitHub Actions pour l’hébergement et le déploiement
+- Motion and Lucide React
+- Bun for locked dependency installation
+- GitHub Actions and GitHub Pages for deployment
 
-## Démarrage local
+## Run locally
 
-Prérequis : [Bun](https://bun.sh/) et Git.
+### Requirements
+
+- [Bun](https://bun.sh/)
+- Git
+
+### Install and start
 
 ```bash
 git clone https://github.com/SaifEddineDev/aureon-motors.git
@@ -34,52 +44,53 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Vite affiche l’adresse locale dans le terminal. Pour créer et prévisualiser la version de production :
+Vite prints the local development URL in the terminal.
+
+### Build and validate
 
 ```bash
 bun run build
 bun run preview
-```
-
-Vérification TypeScript :
-
-```bash
 bun run lint
 ```
 
-## Pages de l’application
+The production bundle is written to `dist/`. The lint script runs the TypeScript check.
 
-| Route | Contenu |
+## Application routes
+
+| Page | Route |
 | --- | --- |
-| `/` | Accueil et sélection de véhicules |
-| `/collection` | Catalogue |
-| `/vehicles/:slug` | Fiche détaillée d’un véhicule |
-| `/about` | Présentation |
-| `/contact` | Coordonnées et formulaire de contact |
-| `/admin` | Gestion du catalogue de démonstration |
+| Home | `/` |
+| Collection | `/collection` |
+| Vehicle details | `/vehicles/:slug` |
+| About | `/about` |
+| Contact | `/contact` |
+| Inventory demo | `/admin` |
 
-Sur GitHub Pages, les routes utilisent le préfixe du dépôt. Par exemple : [`/aureon-motors/admin`](https://saifeddinedev.github.io/aureon-motors/admin). La page de secours configurée pour Pages rétablit les routes ouvertes directement.
+The live site is hosted under the repository path, so the inventory page is available at [`/aureon-motors/admin`](https://saifeddinedev.github.io/aureon-motors/admin). GitHub Pages fallback routing supports direct visits to application routes.
 
-## Déploiement
+## Deployment
 
-Chaque push sur `main` lance le workflow [Deploy to GitHub Pages](.github/workflows/deploy.yml). Le workflow installe les dépendances depuis `bun.lock`, construit le site avec Vite et publie le dossier `dist`.
+Every push to `main` triggers the [GitHub Pages workflow](.github/workflows/deploy.yml). The workflow installs dependencies from `bun.lock`, builds the Vite app, and publishes `dist` to GitHub Pages.
 
-Le chemin de base Vite et les URL des images sont configurés pour le sous-chemin `/aureon-motors/`. Les images intégrées au code sont empaquetées pendant le build; les images publiques sont servies depuis `public/`.
+Vite and the public image URLs use the `/aureon-motors/` base path so assets load correctly from the project site. Source images are bundled during production builds; public images are served from `public/`.
 
-## Données et administration
+## Data and administration
 
-Cette version est un prototype front-end statique. Le catalogue, les demandes de rendez-vous et les formulaires sont conservés dans le `localStorage` du navigateur : ils ne sont pas partagés entre visiteurs et ne sont pas envoyés à un serveur. Les images ajoutées dans l’administration sont également enregistrées dans ce navigateur.
+This repository is a static front-end prototype. Vehicle inventory, inquiries, and test-drive requests are stored in the visitor's browser using `localStorage`; they are not shared between visitors or submitted to a backend. Images uploaded through the inventory demo are stored in that browser as well.
 
-La route `/admin` comporte une vérification de code côté client uniquement. Elle ne remplace pas une authentification serveur et ne doit pas protéger des données sensibles ou des opérations de production. Pour un déploiement commercial, relier les formulaires et le catalogue à une API avec une authentification et un stockage côté serveur.
+The `/admin` passcode check runs entirely in the client and is not production authentication. Use a server-side API, persistent database, and secure authentication before relying on the app for live inventory or customer data.
 
-## Structure du projet
+## Project structure
 
 ```text
 src/
-  components/   Interface, navigation et composants du showroom
-  context/      État de navigation et routes de l’application
-  data/         Catalogue et persistance locale de démonstration
-  pages/        Pages accueil, collection, véhicule, contact et admin
-  assets/       Images intégrées au build
-public/         Images publiques et page de secours GitHub Pages
+  components/   Shared navigation, showroom, and vehicle UI
+  context/      Application routing and shared state
+  data/         Demo vehicle catalog and browser storage
+  pages/        Home, collection, vehicle, contact, and admin screens
+  assets/       Images bundled by Vite
+public/         Public images and GitHub Pages fallback
+.github/
+  workflows/    GitHub Pages deployment workflow
 ```
