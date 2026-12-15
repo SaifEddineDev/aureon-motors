@@ -79,12 +79,14 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     };
   }, []);
 
-  // Preload YouTube player immediately and start playback on user interaction unless muted
+  // Try autoplay immediately. Browsers that block audible autoplay retry on the first gesture.
   useEffect(() => {
     preloadYouTubeAudio();
     const unsubscribe = onAudioStateChange((playing) => {
       setAudioActive(playing);
     });
+
+    initCinematicAudio();
 
     const unlockAudioOnGesture = (e: Event) => {
       const target = e.target as HTMLElement | null;

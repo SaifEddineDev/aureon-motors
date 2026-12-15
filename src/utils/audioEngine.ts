@@ -116,7 +116,7 @@ function createYTPlayer() {
       width: '200',
       videoId: YOUTUBE_VIDEO_ID,
       playerVars: {
-        autoplay: 0,
+        autoplay: 1,
         controls: 0,
         disablekb: 1,
         fs: 0,

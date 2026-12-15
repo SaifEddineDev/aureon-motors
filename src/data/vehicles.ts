@@ -1,10 +1,15 @@
 import { Vehicle, TestDriveBooking, ContactInquiry } from '../types/vehicle';
 
-// Verified local high-fidelity generated images
-export const LOCAL_HERO_IMAGE = '/src/assets/images/hero_automotive_reveal_1794058140677.jpg';
-export const LOCAL_COCKPIT_IMAGE = '/src/assets/images/car_cockpit_luxury_1794058139918.jpg';
-export const LOCAL_PROFILE_IMAGE = '/src/assets/images/car_amg_gt_profile_1794058141342.jpg';
-export const LOCAL_WHEEL_IMAGE = '/src/assets/images/car_m4_detail_wheel_1794058140567.jpg';
+// Import local images so Vite bundles them with deployment-safe URLs.
+import localHeroImage from '../assets/images/hero_automotive_reveal_1794058140677.jpg';
+import localCockpitImage from '../assets/images/car_cockpit_luxury_1794058139918.jpg';
+import localProfileImage from '../assets/images/car_amg_gt_profile_1794058141342.jpg';
+import localWheelImage from '../assets/images/car_m4_detail_wheel_1794058140567.jpg';
+
+export const LOCAL_HERO_IMAGE = localHeroImage;
+export const LOCAL_COCKPIT_IMAGE = localCockpitImage;
+export const LOCAL_PROFILE_IMAGE = localProfileImage;
+export const LOCAL_WHEEL_IMAGE = localWheelImage;
 
 export const INITIAL_VEHICLES: Vehicle[] = [
   {

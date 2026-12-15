@@ -22,6 +22,7 @@ interface PerspectiveAngle {
 
 export const MonumentalEditorialHero: React.FC<MonumentalEditorialHeroProps> = ({ vehicle }) => {
   const { openTestDriveModal } = useRouter();
+  const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
   // All 5 angles are full car perspectives with zero ground floor and transparent backgrounds
   const perspectives: PerspectiveAngle[] = [
@@ -30,35 +31,35 @@ export const MonumentalEditorialHero: React.FC<MonumentalEditorialHeroProps> = (
       id: 'profile',
       label: 'Side Aerodynamic Profile',
       sublabel: 'Teardrop Silhouette & Lowered PASM',
-      image: '/assets/porsche_hero_profile.png'
+      image: publicAsset('assets/porsche_hero_profile.png')
     },
     {
       number: 2,
       id: 'front-quarter',
       label: 'Dynamic Front 3/4',
       sublabel: 'Illuminated HD-Matrix & Aero Slats',
-      image: '/assets/porsche_hero_front.png'
+      image: publicAsset('assets/porsche_hero_front.png')
     },
     {
       number: 3,
       id: 'rear-quarter',
       label: 'Dynamic Rear 3/4',
       sublabel: 'Continuous LED Bar & Wide Haunches',
-      image: '/assets/porsche_hero_rear.png'
+      image: publicAsset('assets/porsche_hero_rear.png')
     },
     {
       number: 4,
       id: 'full-front',
       label: 'Direct Front Matrix View',
       sublabel: 'Quad-LED Signature & Track Width',
-      image: '/assets/porsche_hero_full_front.png'
+      image: publicAsset('assets/porsche_hero_full_front.png')
     },
     {
       number: 5,
       id: 'full-rear',
       label: 'Direct Rear Diffuser View',
       sublabel: 'Dual Sports Exhaust & Active Spoiler',
-      image: '/assets/porsche_hero_full_rear.png'
+      image: publicAsset('assets/porsche_hero_full_rear.png')
     }
   ];
 
